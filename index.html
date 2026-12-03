@@ -2,8 +2,15 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pastel Günlük</title>
+    <!-- PWA / Mobil Uygulama Meta Etiketleri -->
+    <meta name="theme-color" content="#FDFBF7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pastel Günlük">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23FCE7F3'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23FEF3C7'/%3E%3Cpath d='M256 140c-60 0-110 50-110 110 0 75 110 140 110 140s110-65 110-140c0-60-50-110-110-110zm0 150c-22 0-40-18-40-40s18-40 40-40 40 18 40 40-18 40-40 40z' fill='%2310B981'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23FCE7F3'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23FEF3C7'/%3E%3Cpath d='M256 140c-60 0-110 50-110 110 0 75 110 140 110 140s110-65 110-140c0-60-50-110-110-110zm0 150c-22 0-40-18-40-40s18-40 40-40 40 18 40 40-18 40-40 40z' fill='%2310B981'/%3E%3C/svg%3E">
     <!-- Tailwind CSS v4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- FontAwesome -->
@@ -39,6 +46,25 @@
         body.dark-mode .pastel-shadow { box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25); }
         body.dark-mode .hashtag-pill { background-color: rgba(167, 139, 250, 0.15) !important; color: #D8B4FE !important; border-color: rgba(167, 139, 250, 0.3) !important; }
         body.dark-mode .hashtag-pill.active-tag { background-color: #C084FC !important; color: #1A1826 !important; }
+
+        /* Pastel Renk Temaları (Aydınlık Mod Paletleri) */
+        body.theme-pink:not(.dark-mode) { background-color: #FFF5F8; }
+        body.theme-pink:not(.dark-mode) header { background-color: rgba(255, 240, 246, 0.88) !important; border-color: rgba(244, 114, 182, 0.25) !important; }
+        body.theme-pink:not(.dark-mode) .bg-amber-50 { background-color: #FFF0F5 !important; }
+
+        body.theme-mint:not(.dark-mode) { background-color: #F2FBF7; }
+        body.theme-mint:not(.dark-mode) header { background-color: rgba(236, 253, 245, 0.88) !important; border-color: rgba(52, 211, 153, 0.25) !important; }
+        body.theme-mint:not(.dark-mode) .bg-amber-50 { background-color: #ECFDF5 !important; }
+        body.theme-mint:not(.dark-mode) .border-pink-200 { border-color: #A7F3D0 !important; }
+        body.theme-mint:not(.dark-mode) .bg-pink-200 { background-color: #A7F3D0 !important; }
+        body.theme-mint:not(.dark-mode) .hover\:bg-pink-300:hover { background-color: #6EE7B7 !important; }
+
+        body.theme-lavender:not(.dark-mode) { background-color: #F7F4FF; }
+        body.theme-lavender:not(.dark-mode) header { background-color: rgba(245, 243, 255, 0.88) !important; border-color: rgba(167, 139, 250, 0.25) !important; }
+        body.theme-lavender:not(.dark-mode) .bg-amber-50 { background-color: #F5F3FF !important; }
+        body.theme-lavender:not(.dark-mode) .border-pink-200 { border-color: #DDD6FE !important; }
+        body.theme-lavender:not(.dark-mode) .bg-pink-200 { background-color: #DDD6FE !important; }
+        body.theme-lavender:not(.dark-mode) .hover\:bg-pink-300:hover { background-color: #C4B5FD !important; }
     </style>
 </head>
 <body class="min-h-screen pb-20">
@@ -50,6 +76,58 @@
                 <i class="fa-solid fa-leaf text-green-500"></i> Pastel Günlük
             </h1>
             <div class="flex items-center gap-2">
+                <!-- Pastel Renk Paleti Seçici -->
+                <div class="relative">
+                    <button type="button" onclick="window.toggleThemePalette()" class="bg-white hover:bg-pink-50 text-pink-500 border border-pink-200 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm cursor-pointer" title="Pastel Tema Renkleri">
+                        <i class="fa-solid fa-palette text-sm"></i>
+                    </button>
+                    <div id="theme-palette-popover" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-2xl p-2.5 shadow-xl border border-pink-100 z-50 fade-in">
+                        <div class="text-[11px] font-bold text-gray-400 uppercase px-2 py-1">Pastel Tema</div>
+                        <button type="button" onclick="window.setPastelTheme('cream')" class="theme-option-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-amber-50 transition-colors cursor-pointer" data-theme="cream">
+                            <span class="w-4 h-4 rounded-full bg-[#FDFBF7] border border-amber-300 shrink-0"></span>
+                            <span>🍑 Krem & Şeftali</span>
+                        </button>
+                        <button type="button" onclick="window.setPastelTheme('pink')" class="theme-option-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-pink-50 transition-colors cursor-pointer" data-theme="pink">
+                            <span class="w-4 h-4 rounded-full bg-pink-200 border border-pink-300 shrink-0"></span>
+                            <span>🌸 Şeker Pembe</span>
+                        </button>
+                        <button type="button" onclick="window.setPastelTheme('mint')" class="theme-option-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-emerald-50 transition-colors cursor-pointer" data-theme="mint">
+                            <span class="w-4 h-4 rounded-full bg-emerald-200 border border-emerald-300 shrink-0"></span>
+                            <span>🌿 Nane Yeşili</span>
+                        </button>
+                        <button type="button" onclick="window.setPastelTheme('lavender')" class="theme-option-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-purple-50 transition-colors cursor-pointer" data-theme="lavender">
+                            <span class="w-4 h-4 rounded-full bg-purple-200 border border-purple-300 shrink-0"></span>
+                            <span>💜 Lavanta Moru</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Uygulamayı İndir (PWA) Butonu -->
+                <button id="install-app-btn" onclick="window.openInstallModal()" class="bg-white hover:bg-emerald-50 text-emerald-600 border border-pink-200 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm cursor-pointer" title="Telefonuna Uygulama Olarak İndir">
+                    <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+                </button>
+                <!-- Bildirim Zili & Telefon Bildirimi Butonu -->
+                <div class="relative">
+                    <button id="notif-bell-btn" onclick="window.toggleNotifPopover()" class="bg-white hover:bg-amber-50 text-amber-500 border border-pink-200 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm cursor-pointer relative" title="Telefon Bildirimleri">
+                        <i class="fa-regular fa-bell text-sm"></i>
+                        <span id="notif-badge-dot" class="hidden absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                    </button>
+                    <div id="notif-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-3xl p-3.5 shadow-xl border border-pink-100 z-50 fade-in">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-pink-100">
+                            <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">🔔 Bildirimler</span>
+                            <button type="button" onclick="window.clearNotificationsList()" class="text-[11px] font-semibold text-gray-400 hover:text-pink-600 cursor-pointer">Temizle</button>
+                        </div>
+                        <div id="notif-permission-banner" class="mb-2.5 p-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs">
+                            <p class="font-bold text-gray-800 mb-1">📲 Telefonuna Bildirim Gelsin!</p>
+                            <p class="text-[11px] text-gray-600 mb-2">Yeni yazı, yorum, takip veya mesaj geldiğinde bildirim almak için izin ver.</p>
+                            <button type="button" onclick="window.requestBrowserNotificationPermission()" class="w-full bg-pink-400 hover:bg-pink-500 text-white font-bold py-1.5 px-3 rounded-xl text-xs transition-colors cursor-pointer">
+                                Bildirimleri Aç
+                            </button>
+                        </div>
+                        <div id="notif-items-list" class="max-h-56 overflow-y-auto space-y-1.5 text-xs">
+                            <p class="text-center text-gray-400 py-4 text-[11px]">Henüz yeni bildirim yok 🌸</p>
+                        </div>
+                    </div>
+                </div>
                 <!-- Sohbet & Grup Sohbeti Butonu -->
                 <button onclick="window.openChatModal('group')" class="bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm cursor-pointer relative" title="Sohbetler & Grup Sohbeti">
                     <i class="fa-regular fa-paper-plane text-sm"></i>
@@ -174,6 +252,41 @@
                 </div>
                 <button type="submit" id="save-weekly-btn" class="w-full bg-purple-400 hover:bg-purple-500 text-white font-bold py-3 rounded-xl transition-colors shadow-sm cursor-pointer">
                     Soruyu Yayınla
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Post Modal (Yazar & Kurucu İçin Yazı Düzenleme) -->
+    <div id="edit-post-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-50 w-full max-w-lg rounded-3xl p-6 relative pastel-shadow fade-in max-h-[90vh] overflow-y-auto">
+            <button onclick="window.closeEditPostModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h2 class="text-xl font-bold mb-5 flex items-center gap-2 text-gray-800">
+                <i class="fa-solid fa-pen-to-square text-blue-500"></i> Yazıyı Düzenle
+            </h2>
+            <form id="edit-post-form" onsubmit="window.saveEditedPost(event)" class="space-y-4">
+                <input type="hidden" id="edit-post-id">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Yazı Başlığı *</label>
+                    <input type="text" id="edit-post-title" required class="w-full bg-white border border-pink-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Kategori *</label>
+                    <select id="edit-post-category" class="w-full bg-white border border-pink-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-400">
+                        <option value="Teknoloji">Teknoloji</option>
+                        <option value="Yaşam">Yaşam</option>
+                        <option value="Sanat">Sanat</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">İçerik *</label>
+                    <textarea id="edit-post-content" required rows="5" class="w-full bg-white border border-pink-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-400 resize-none"></textarea>
+                </div>
+                <button type="submit" id="save-edit-post-btn" class="w-full bg-blue-300 hover:bg-blue-400 text-gray-900 font-bold py-3 rounded-xl transition-colors mt-2 shadow-sm cursor-pointer">
+                    Değişiklikleri Kaydet
                 </button>
             </form>
         </div>
@@ -347,6 +460,38 @@
         Mesaj
     </div>
 
+    <!-- PWA Uygulama İndirme Modalı -->
+    <div id="install-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-50 w-full max-w-sm rounded-3xl p-6 relative pastel-shadow fade-in text-center">
+            <button onclick="window.closeInstallModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-pink-100 border-2 border-white shadow-sm flex items-center justify-center text-3xl">
+                🌿
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">Uygulamayı İndir</h2>
+            <p class="text-xs text-gray-500 mt-1 mb-4">
+                Pastel Günlük'ü telefonunun ana ekranına ekleyerek tarayıcı çubuğu olmadan tam ekran uygulama gibi kullanabilirsin!
+            </p>
+
+            <!-- Android / Chrome Tek Tık Kurulum Butonu (Destekleniyorsa görünür) -->
+            <button id="native-install-btn" onclick="window.triggerNativeInstall()" class="hidden w-full bg-emerald-400 hover:bg-emerald-500 text-gray-900 font-bold py-3 rounded-xl transition-colors mb-4 shadow-sm cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> <span>Hemen Telefonuna Yükle</span>
+            </button>
+
+            <div class="space-y-2.5 text-left bg-white/80 rounded-2xl p-3.5 border border-pink-100 text-xs text-gray-700">
+                <div>
+                    <p class="font-bold text-gray-800 mb-0.5"><i class="fa-brands fa-android text-emerald-500 mr-1"></i> Android (Chrome):</p>
+                    <p class="text-gray-600">Sağ üstteki <b>üç noktaya (⋮)</b> dokun ve <b>"Ana ekrana ekle"</b> veya <b>"Uygulamayı yükle"</b> seçeneğine bas.</p>
+                </div>
+                <div class="border-t border-pink-100 pt-2">
+                    <p class="font-bold text-gray-800 mb-0.5"><i class="fa-brands fa-apple text-gray-800 mr-1"></i> iPhone / iPad (Safari):</p>
+                    <p class="text-gray-600">Alt menüdeki <b>Paylaş (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</b> simgesine dokun ve aşağı kaydırıp <b>"Ana Ekrana Ekle"</b> de.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Image Lightbox Modal -->
     <div id="image-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-[60] flex items-center justify-center p-4" onclick="window.closeImageModal()">
         <button onclick="window.closeImageModal()" class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-50 cursor-pointer">
@@ -396,11 +541,194 @@
         let activeDmTargetUid = null;
         let authMode = 'login';
         let isDarkMode = false;
+        let currentPastelTheme = 'cream';
         let currentWeeklyQuestion = "Bu hafta seni en çok mutlu eden olay, izlediğin film veya dinlediğin şarkı neydi? 🎶🎬";
 
         let modalImages = [];
         let currentModalIndex = 0;
         let heartbeatInterval = null;
+        let deferredInstallPrompt = null;
+        let initialPostsLoaded = false;
+        let initialChatLoaded = false;
+        let notificationsHistory = [];
+        let swRegistration = null;
+
+        // --- BİLDİRİM SİSTEMİ (TELEFON & TARAYICI PUSH BİLDİRİMİ) ---
+        function updateNotificationPermissionUI() {
+            const banner = document.getElementById('notif-permission-banner');
+            if (!banner) return;
+            if (!('Notification' in window)) {
+                banner.innerHTML = `<p class="text-[11px] text-gray-500">Bu tarayıcı cihaz bildirimlerini desteklemiyor.</p>`;
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                banner.classList.add('hidden');
+            } else if (Notification.permission === 'denied') {
+                banner.classList.remove('hidden');
+                banner.innerHTML = `<p class="text-[11px] text-rose-600 font-semibold">⚠️ Tarayıcı ayarlarından bu site için bildirim izni engellenmiş. Adres çubuğundaki kilit simgesinden izin verebilirsin.</p>`;
+            } else {
+                banner.classList.remove('hidden');
+            }
+        }
+
+        window.toggleNotifPopover = function() {
+            const popover = document.getElementById('notif-popover');
+            const dot = document.getElementById('notif-badge-dot');
+            if (!popover) return;
+            popover.classList.toggle('hidden');
+            if (!popover.classList.contains('hidden') && dot) {
+                dot.classList.add('hidden');
+            }
+            updateNotificationPermissionUI();
+        };
+
+        window.clearNotificationsList = function() {
+            notificationsHistory = [];
+            renderNotificationsList();
+        };
+
+        function renderNotificationsList() {
+            const listEl = document.getElementById('notif-items-list');
+            if (!listEl) return;
+            if (notificationsHistory.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-gray-400 py-4 text-[11px]">Henüz yeni bildirim yok 🌸</p>`;
+                return;
+            }
+            listEl.innerHTML = notificationsHistory.map(n => `
+                <div class="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-100 flex items-start gap-2">
+                    <span class="text-base shrink-0">${n.icon || '🌸'}</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="font-bold text-gray-800 text-[11px] truncate">${escapeHTML(n.title)}</p>
+                        <p class="text-gray-600 text-[11px] break-words">${escapeHTML(n.body)}</p>
+                        <span class="text-[9px] text-gray-400">${formatDate(n.time)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.requestBrowserNotificationPermission = async function() {
+            if (!('Notification' in window)) {
+                window.showToast('Cihazın web bildirimlerini desteklemiyor.');
+                return;
+            }
+            try {
+                const permission = await Notification.requestPermission();
+                updateNotificationPermissionUI();
+                if (permission === 'granted') {
+                    window.showToast('Telefon bildirimleri aktif edildi! 🔔');
+                    sendDeviceNotification('Pastel Günlük 🌸', 'Harika! Artık yeni yazı, yorum ve mesajlarda bildirim alacaksın.', '🔔');
+                } else {
+                    window.showToast('Bildirim izni verilmedi.');
+                }
+            } catch (err) {
+                console.error('Bildirim izin hatası:', err);
+            }
+        };
+
+        async function sendDeviceNotification(title, body, icon = '🌸') {
+            notificationsHistory.unshift({ title, body, icon, time: Date.now() });
+            if (notificationsHistory.length > 20) notificationsHistory.pop();
+            renderNotificationsList();
+
+            const popover = document.getElementById('notif-popover');
+            const dot = document.getElementById('notif-badge-dot');
+            if (popover && popover.classList.contains('hidden') && dot) {
+                dot.classList.remove('hidden');
+            }
+
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+            const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#FCE7F3"/><circle cx="256" cy="256" r="160" fill="#FEF3C7"/><path d="M256 140c-60 0-110 50-110 110 0 75 110 140 110 140s110-65 110-140c0-60-50-110-110-110zm0 150c-22 0-40-18-40-40s18-40 40-40 40 18 40 40-18 40-40 40z" fill="#10B981"/></svg>`;
+            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+            try {
+                if (swRegistration && swRegistration.showNotification) {
+                    await swRegistration.showNotification(title, {
+                        body: body,
+                        icon: iconUrl,
+                        badge: iconUrl,
+                        vibrate: [150, 70, 150]
+                    });
+                } else {
+                    new Notification(title, { body: body, icon: iconUrl });
+                }
+            } catch (e) {
+                try { new Notification(title, { body: body }); } catch (err) {}
+            }
+        }
+
+        // --- PWA MANIFEST & SERVICE WORKER KURULUMU ---
+        function setupPWA() {
+            const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#FCE7F3"/><circle cx="256" cy="256" r="160" fill="#FEF3C7"/><path d="M256 140c-60 0-110 50-110 110 0 75 110 140 110 140s110-65 110-140c0-60-50-110-110-110zm0 150c-22 0-40-18-40-40s18-40 40-40 40 18 40 40-18 40-40 40z" fill="#10B981"/></svg>`;
+            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+            const manifest = {
+                name: 'Pastel Günlük',
+                short_name: 'Pastel Günlük',
+                description: 'Düşüncelerini paylaş, anılarını biriktir!',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#FDFBF7',
+                theme_color: '#FDFBF7',
+                icons: [
+                    { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const linkEl = document.createElement('link');
+            linkEl.rel = 'manifest';
+            linkEl.href = manifestUrl;
+            document.head.appendChild(linkEl);
+
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', (e) => {});
+                    self.addEventListener('notificationclick', (e) => {
+                        e.notification.close();
+                        e.waitUntil(clients.openWindow('/'));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).then((reg) => {
+                    swRegistration = reg;
+                }).catch(() => {});
+            }
+            updateNotificationPermissionUI();
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const nativeBtn = document.getElementById('native-install-btn');
+            if (nativeBtn) nativeBtn.classList.remove('hidden');
+        });
+
+        window.openInstallModal = function() {
+            document.getElementById('install-modal').classList.remove('hidden');
+        };
+
+        window.closeInstallModal = function() {
+            document.getElementById('install-modal').classList.add('hidden');
+        };
+
+        window.triggerNativeInstall = async function() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                window.showToast('Pastel Günlük ana ekranına kuruluyor! 🎉');
+                window.closeInstallModal();
+            }
+            deferredInstallPrompt = null;
+        };
+
+        setupPWA();
 
         function isUserOnline(uid) {
             const p = profilesData[uid];
@@ -417,6 +745,59 @@
         }
 
         const pastelBackgroundColors = ['bg-pink-100', 'bg-blue-100', 'bg-green-100', 'bg-yellow-100'];
+
+        // --- PASTEL TEMA SEÇENEKLERİ ---
+        window.toggleThemePalette = function() {
+            const popover = document.getElementById('theme-palette-popover');
+            if (popover) popover.classList.toggle('hidden');
+        };
+
+        window.setPastelTheme = function(themeName) {
+            currentPastelTheme = themeName;
+            const body = document.body;
+            body.classList.remove('theme-pink', 'theme-mint', 'theme-lavender');
+
+            if (isDarkMode) {
+                isDarkMode = false;
+                body.classList.remove('dark-mode');
+                const icon = document.getElementById('theme-icon');
+                if (icon) icon.className = 'fa-solid fa-moon';
+            }
+
+            const labels = {
+                cream: 'Krem & Şeftali 🍑',
+                pink: 'Şeker Pembe 🌸',
+                mint: 'Nane Yeşili 🌿',
+                lavender: 'Lavanta Moru 💜'
+            };
+
+            if (themeName === 'pink') body.classList.add('theme-pink');
+            else if (themeName === 'mint') body.classList.add('theme-mint');
+            else if (themeName === 'lavender') body.classList.add('theme-lavender');
+
+            document.querySelectorAll('.theme-option-btn').forEach(btn => {
+                if (btn.dataset.theme === themeName) {
+                    btn.classList.add('bg-pink-100/70', 'ring-1', 'ring-pink-300');
+                } else {
+                    btn.classList.remove('bg-pink-100/70', 'ring-1', 'ring-pink-300');
+                }
+            });
+
+            const popover = document.getElementById('theme-palette-popover');
+            if (popover) popover.classList.add('hidden');
+            window.showToast(`Tema: ${labels[themeName] || 'Pastel'}`);
+        };
+
+        document.addEventListener('click', (e) => {
+            const popover = document.getElementById('theme-palette-popover');
+            if (popover && !popover.classList.contains('hidden') && !e.target.closest('#theme-palette-popover') && !e.target.closest('[onclick="window.toggleThemePalette()"]')) {
+                popover.classList.add('hidden');
+            }
+            const notifPopover = document.getElementById('notif-popover');
+            if (notifPopover && !notifPopover.classList.contains('hidden') && !e.target.closest('#notif-popover') && !e.target.closest('#notif-bell-btn')) {
+                notifPopover.classList.add('hidden');
+            }
+        });
 
         // --- PASTEL GECE MODU ---
         window.toggleDarkMode = function() {
@@ -569,7 +950,12 @@
             const badges = [];
             const profile = profilesData[uid] || {};
             const userPosts = postsData.filter(p => p.authorId === uid);
-            const totalLikes = userPosts.reduce((sum, p) => sum + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
+            const totalLikes = userPosts.reduce((sum, p) => {
+                const heartCount = Array.isArray(p.likes) ? p.likes.length : 0;
+                const reactionsObj = p.reactions || {};
+                const extraReactionsCount = Object.values(reactionsObj).reduce((rSum, arr) => rSum + (Array.isArray(arr) ? arr.length : 0), 0);
+                return sum + heartCount + extraReactionsCount;
+            }, 0);
 
             if (profile.isAdmin || (auth.currentUser && auth.currentUser.uid === uid && auth.currentUser.email === ADMIN_EMAIL)) {
                 badges.push({ label: 'Kurucu', icon: '👑', style: 'bg-amber-200 text-amber-900 border-amber-300' });
@@ -715,6 +1101,42 @@
 
                 const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
                 onSnapshot(query(postsCol), (snapshot) => {
+                    const currentUid = auth.currentUser ? auth.currentUser.uid : null;
+                    if (initialPostsLoaded) {
+                        snapshot.docChanges().forEach((change) => {
+                            const data = change.doc.data();
+                            if (change.type === 'added' && data.authorId !== currentUid) {
+                                const authorName = (profilesData[data.authorId] && profilesData[data.authorId].displayName) || 'Bir yazar';
+                                sendDeviceNotification(`Yeni Yazı: ${data.title}`, `${authorName} yeni bir gönderi paylaştı!`, '📝');
+                            } else if (change.type === 'modified' && data.authorId === currentUid) {
+                                const oldPost = postsData.find(p => p.id === change.doc.id);
+                                if (oldPost) {
+                                    const oldCommentsLen = Array.isArray(oldPost.comments) ? oldPost.comments.length : 0;
+                                    const newComments = Array.isArray(data.comments) ? data.comments : [];
+                                    if (newComments.length > oldCommentsLen) {
+                                        const lastComment = newComments[newComments.length - 1];
+                                        if (lastComment && lastComment.authorId !== currentUid) {
+                                            const commenter = lastComment.isGuest
+                                                ? (lastComment.guestName || 'Misafir')
+                                                : ((profilesData[lastComment.authorId] && profilesData[lastComment.authorId].displayName) || 'Biri');
+                                            sendDeviceNotification(`Yeni Yorum 💬`, `${commenter}: "${lastComment.text}"`, '💬');
+                                        }
+                                    }
+                                    const oldLikesLen = Array.isArray(oldPost.likes) ? oldPost.likes.length : 0;
+                                    const newLikes = Array.isArray(data.likes) ? data.likes : [];
+                                    if (newLikes.length > oldLikesLen) {
+                                        const lastLikerUid = newLikes[newLikes.length - 1];
+                                        if (lastLikerUid && lastLikerUid !== currentUid) {
+                                            const likerName = (profilesData[lastLikerUid] && profilesData[lastLikerUid].displayName) || 'Biri';
+                                            sendDeviceNotification(`Yazın Beğenildi ❤️`, `${likerName} "${data.title}" yazını beğendi!`, '❤️');
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    initialPostsLoaded = true;
+
                     postsData = [];
                     snapshot.forEach((docSnap) => {
                         postsData.push({ id: docSnap.id, ...docSnap.data() });
@@ -754,6 +1176,28 @@
                 // Sohbet Mesajlarını Dinle
                 const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
                 onSnapshot(query(chatCol), (snapshot) => {
+                    const currentUid = auth.currentUser ? auth.currentUser.uid : null;
+                    if (initialChatLoaded && currentUid) {
+                        snapshot.docChanges().forEach((change) => {
+                            if (change.type === 'added') {
+                                const m = change.doc.data();
+                                if (m.senderId !== currentUid) {
+                                    const isGroup = m.roomId === 'group';
+                                    const isMyDm = typeof m.roomId === 'string' && m.roomId.startsWith('dm_') && m.roomId.includes(currentUid);
+                                    if (isGroup || isMyDm) {
+                                        const senderName = (profilesData[m.senderId] && profilesData[m.senderId].displayName) || 'Biri';
+                                        sendDeviceNotification(
+                                            isGroup ? `Genel Grup Sohbeti 💬` : `${senderName} sana mesaj attı 💌`,
+                                            isGroup ? `${senderName}: ${m.text}` : m.text,
+                                            isGroup ? '💬' : '💌'
+                                        );
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    initialChatLoaded = true;
+
                     chatMessagesData = [];
                     snapshot.forEach((docSnap) => {
                         chatMessagesData.push({ id: docSnap.id, ...docSnap.data() });
@@ -1460,6 +1904,61 @@
             }
         };
 
+        // --- YAZI DÜZENLEME FONKSİYONLARI ---
+        window.openEditPostModal = function(postId) {
+            const user = auth.currentUser;
+            if (!user) return;
+            const post = postsData.find(p => p.id === postId);
+            if (!post || (post.authorId !== user.uid && user.email !== ADMIN_EMAIL)) return;
+
+            document.getElementById('edit-post-id').value = post.id;
+            document.getElementById('edit-post-title').value = post.title || '';
+            document.getElementById('edit-post-category').value = post.category || 'Yaşam';
+            document.getElementById('edit-post-content').value = post.content || '';
+            document.getElementById('edit-post-modal').classList.remove('hidden');
+        };
+
+        window.closeEditPostModal = function() {
+            document.getElementById('edit-post-modal').classList.add('hidden');
+            document.getElementById('edit-post-form').reset();
+        };
+
+        window.saveEditedPost = async function(e) {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const postId = document.getElementById('edit-post-id').value;
+            const title = document.getElementById('edit-post-title').value.trim();
+            const category = document.getElementById('edit-post-category').value;
+            const content = document.getElementById('edit-post-content').value.trim();
+            const saveBtn = document.getElementById('save-edit-post-btn');
+
+            const post = postsData.find(p => p.id === postId);
+            if (!post || (post.authorId !== user.uid && user.email !== ADMIN_EMAIL) || !title || !content) return;
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Kaydediliyor...';
+
+            try {
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
+                await updateDoc(postRef, {
+                    title,
+                    category,
+                    content,
+                    editedAt: Date.now()
+                });
+                window.closeEditPostModal();
+                window.showToast('Yazı güncellendi ✏️');
+            } catch (err) {
+                console.error("Düzenleme hatası:", err);
+                window.showToast('Yazı güncellenemedi.');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Değişiklikleri Kaydet';
+            }
+        };
+
         window.toggleLike = async function(postId) {
             const user = auth.currentUser;
             if (!user) {
@@ -1484,6 +1983,45 @@
                 await updateDoc(postRef, { likes: currentLikes });
             } catch (err) {
                 console.error("Beğeni hatası:", err);
+            }
+        };
+
+        // --- ÇOKLU EMOJİ TEPKİLERİ ---
+        const REACTION_EMOJIS = [
+            { key: 'laugh', emoji: '😂', label: 'Komik' },
+            { key: 'wow', emoji: '😮', label: 'Şaşırtıcı' },
+            { key: 'clap', emoji: '👏', label: 'Alkış' },
+            { key: 'fire', emoji: '🔥', label: 'Harika' }
+        ];
+
+        window.toggleReaction = async function(postId, reactionKey) {
+            const user = auth.currentUser;
+            if (!user) {
+                window.openAuthModal('login');
+                window.showToast('Tepki bırakmak için giriş yapmalısın.');
+                return;
+            }
+
+            const post = postsData.find(p => p.id === postId);
+            if (!post) return;
+
+            const currentReactions = post.reactions ? { ...post.reactions } : {};
+            const list = Array.isArray(currentReactions[reactionKey]) ? [...currentReactions[reactionKey]] : [];
+            const idx = list.indexOf(user.uid);
+
+            if (idx === -1) {
+                list.push(user.uid);
+            } else {
+                list.splice(idx, 1);
+            }
+            currentReactions[reactionKey] = list;
+
+            try {
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
+                await updateDoc(postRef, { reactions: currentReactions });
+            } catch (err) {
+                console.error("Tepki hatası:", err);
+                window.showToast('Tepki kaydedilemedi.');
             }
         };
 
@@ -1690,6 +2228,7 @@
             container.innerHTML = filtered.map((post, idx) => {
                 const authorProfile = profilesData[post.authorId] || { displayName: 'Pastel Gezgin', avatar: '' };
                 const isPostOwner = currentUid && post.authorId === currentUid;
+                const canEdit = isPostOwner || isAdmin;
                 const canDelete = isPostOwner || isAdmin;
                 const isFollowingAuthor = currentUid && myFollowing.includes(post.authorId);
                 const likesArr = Array.isArray(post.likes) ? post.likes : [];
@@ -1838,7 +2377,7 @@
                                             ${renderInlineBadge(post.authorId)}
                                             ${authorProfile.statusEmoji ? `<span class="text-[10px] bg-white/80 text-gray-600 px-2 py-0.5 rounded-full border border-white">${escapeHTML(authorProfile.statusEmoji)}</span>` : ''}
                                         </div>
-                                        <span class="text-xs text-gray-500">${formatDate(post.createdAt)}</span>
+                                        <span class="text-xs text-gray-500">${formatDate(post.createdAt)}${post.editedAt ? ' • <i class="italic">düzenlendi</i>' : ''}</span>
                                     </div>
                                 </div>
                                 ${currentUid && !isPostOwner ? `
@@ -1856,6 +2395,11 @@
                                         <i class="fa-solid fa-thumbtack text-xs"></i>
                                     </button>
                                 ` : ''}
+                                ${canEdit ? `
+                                    <button type="button" onclick="window.openEditPostModal('${post.id}')" class="relative z-20 bg-blue-100 hover:bg-blue-200 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer shadow-sm" title="Yazıyı Düzenle">
+                                        <i class="fa-solid fa-pen text-xs"></i>
+                                    </button>
+                                ` : ''}
                                 ${canDelete ? `
                                     <button type="button" onclick="window.deletePost('${post.id}')" class="relative z-20 bg-rose-100 hover:bg-rose-200 text-rose-600 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer shadow-sm" title="Gönderiyi Sil">
                                         <i class="fa-regular fa-trash-can text-sm"></i>
@@ -1871,11 +2415,23 @@
 
                         ${imagesHTML}
 
-                        <div class="mt-5 pt-4 border-t border-black/5 flex items-center gap-4">
-                            <button type="button" onclick="window.toggleLike('${post.id}')" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer ${isLiked ? 'bg-rose-500 text-white shadow-sm' : 'bg-white/80 text-gray-600 hover:bg-white'}">
-                                <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
-                                <span>${likesArr.length}</span>
-                            </button>
+                        <div class="mt-5 pt-4 border-t border-black/5 flex items-center justify-between flex-wrap gap-3">
+                            <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                                <button type="button" onclick="window.toggleLike('${post.id}')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${isLiked ? 'bg-rose-500 text-white shadow-sm scale-105' : 'bg-white/80 text-gray-600 hover:bg-white'}" title="Beğen">
+                                    <span>❤️</span>
+                                    <span>${likesArr.length}</span>
+                                </button>
+                                ${REACTION_EMOJIS.map(r => {
+                                    const rList = (post.reactions && Array.isArray(post.reactions[r.key])) ? post.reactions[r.key] : [];
+                                    const hasReacted = currentUid && rList.includes(currentUid);
+                                    return `
+                                        <button type="button" onclick="window.toggleReaction('${post.id}', '${r.key}')" class="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${hasReacted ? 'bg-pink-300/90 text-gray-900 ring-2 ring-pink-400/50 shadow-2xs scale-105' : 'bg-white/75 text-gray-600 hover:bg-white'}" title="${r.label}">
+                                            <span>${r.emoji}</span>
+                                            ${rList.length > 0 ? `<span>${rList.length}</span>` : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
                             <span class="text-xs font-semibold text-gray-500 flex items-center gap-1.5">
                                 <i class="fa-regular fa-comment"></i> ${commentsArr.length} Yorum
                             </span>
